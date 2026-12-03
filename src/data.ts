@@ -118,6 +118,18 @@ export type Project = {
 //   link        : un lien vers le projet (vidéo YouTube, site…) ou '#' s’il n’y en a pas
 export const projects: Project[] = [
   {
+    slug: 'alchimiste',
+    slides: 68,
+    title: 'Lancement de L’Alchimiste',
+    context: 'Projet · 2026',
+    description:
+      'Lancer une box mensuelle de mixologie haut de gamme, avec ou sans alcool, auprès d’une cible féminine de 30 à 45 ans. Gestion de projet, étude de marché, personas, plateforme de marque, identité visuelle et packaging, puis une campagne en 3 phases : pré-lancement, soirée de lancement et après-lancement.',
+    role: 'Toute la stratégie, le design et la création vidéo et graphique',
+    tags: ['Stratégie de lancement', 'Identité visuelle', 'Création graphique', 'Vidéo', 'Événementiel'],
+    image: '/projets/alchimiste.jpg',
+    link: '#',
+  },
+  {
     slug: 'midica',
     slides: 42,
     title: 'Stratégie de communication Midica',
