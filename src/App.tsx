@@ -4,7 +4,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { ProjectPage } from './components/ProjectPage'
 import { About, Journey, Projects, Skills } from './components/Sections'
-import { projects } from './data'
+import { projects, ui } from './data'
 
 function useHash() {
   const [hash, setHash] = useState(() => window.location.hash)
@@ -33,7 +33,7 @@ export default function App() {
         href="#a-propos"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-burgundy focus:px-4 focus:py-2 focus:text-cream"
       >
-        Aller au contenu
+        {ui.skipLink}
       </a>
       <Header />
       {project ? (

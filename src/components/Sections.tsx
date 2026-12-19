@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { ArrowRight, ArrowUpRight, Briefcase, GraduationCap, Sparkles } from 'lucide-react'
 import { projectHref } from './ProjectPage'
-import { about, education, experience, projects, skillGroups, type SkillGroup, type Step } from '../data'
+import { about, education, experience, projects, skillGroups, ui, type SkillGroup, type Step } from '../data'
 import { asset, Reveal, SectionHeading } from './ui'
 
 const wrap = 'mx-auto max-w-6xl px-5 md:px-8'
@@ -10,7 +10,7 @@ export function About() {
   return (
     <section id="a-propos" className="py-20 md:py-28">
       <div className={wrap}>
-        <SectionHeading eyebrow="À propos" title="Qui suis-je ?" />
+        <SectionHeading eyebrow={ui.aboutEyebrow} title={ui.aboutTitle} />
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-16">
           <Reveal className="space-y-5 text-base text-brown-muted md:text-lg">
             {about.paragraphs.map((p, i) => (
@@ -47,9 +47,9 @@ export function Skills() {
     <section id="competences" className="bg-cream py-20 md:py-28">
       <div className={wrap}>
         <SectionHeading
-          eyebrow="Compétences"
-          title="Ma boîte à outils"
-          intro="Stratégie, IA, social media, CRM, ads et data : les outils du marketing d’aujourd’hui."
+          eyebrow={ui.skillsEyebrow}
+          title={ui.skillsTitle}
+          intro={ui.skillsIntro}
         />
         <div className="grid gap-5 md:grid-cols-3">
           {skillGroups.map((g, i) => {
@@ -85,7 +85,7 @@ export function Projects() {
   return (
     <section id="projets" className="py-20 md:py-28">
       <div className={wrap}>
-        <SectionHeading eyebrow="Projets" title="Quelques réalisations" />
+        <SectionHeading eyebrow={ui.projectsEyebrow} title={ui.projectsTitle} />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => {
             const internal = p.slides > 0
@@ -108,7 +108,7 @@ export function Projects() {
                     {p.image ? (
                       <img
                         src={asset(p.image)}
-                        alt={`Couverture du projet ${p.title}`}
+                        alt={`${ui.coverOf} ${p.title}`}
                         loading="lazy"
                         width={1200}
                         height={675}
@@ -134,13 +134,13 @@ export function Projects() {
                     <p className="mt-3 text-sm text-brown-muted">{p.description}</p>
                     {p.role && (
                       <p className="mt-3 text-sm text-brown">
-                        <span className="font-semibold">Mon rôle : </span>
+                        <span className="font-semibold">{ui.myRole}</span>
                         {p.role}
                       </p>
                     )}
                     {internal && (
                       <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-burgundy">
-                        Voir le projet de A à Z
+                        {ui.seeProject}
                         <ArrowRight
                           className="size-4 transition-transform duration-200 group-hover:translate-x-1"
                           aria-hidden="true"
@@ -199,10 +199,10 @@ export function Journey() {
   return (
     <section id="parcours" className="bg-butter-soft/60 py-20 md:py-28">
       <div className={wrap}>
-        <SectionHeading eyebrow="Parcours" title="Expériences et formations" />
+        <SectionHeading eyebrow={ui.journeyEyebrow} title={ui.journeyTitle} />
         <div className="grid gap-14 md:grid-cols-2 md:gap-16">
-          <Timeline title="Expériences" icon={<Briefcase className="size-5" aria-hidden="true" />} steps={experience} />
-          <Timeline title="Formations" icon={<GraduationCap className="size-5" aria-hidden="true" />} steps={education} />
+          <Timeline title={ui.experience} icon={<Briefcase className="size-5" aria-hidden="true" />} steps={experience} />
+          <Timeline title={ui.education} icon={<GraduationCap className="size-5" aria-hidden="true" />} steps={education} />
         </div>
       </div>
     </section>

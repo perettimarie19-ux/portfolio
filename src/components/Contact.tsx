@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { Mail, MapPin, Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { profile } from '../data'
+import { profile, ui } from '../data'
 import { LinkedinIcon, Reveal, SectionHeading } from './ui'
 import { ContactCard } from './contact-card'
 
@@ -23,14 +23,14 @@ export function Contact() {
   return (
     <section id="contact" className="py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionHeading eyebrow="Contact" title="Travaillons ensemble" />
+        <SectionHeading eyebrow={ui.contactEyebrow} title={ui.contactTitle} />
         <Reveal>
           <ContactCard
-            title="Écrivez-moi"
-            description="Une offre, une question ou simplement envie d'échanger ? Je vous réponds avec plaisir."
+            title={ui.writeMe}
+            description={ui.contactText}
             contactInfo={[
-              { icon: Mail, label: 'E-mail', value: profile.email },
-              { icon: MapPin, label: 'Localisation', value: profile.location },
+              { icon: Mail, label: ui.emailLabel, value: profile.email },
+              { icon: MapPin, label: ui.locationLabel, value: profile.location },
             ]}
             footer={
               <div className="flex gap-2 pt-2">
@@ -54,16 +54,16 @@ export function Contact() {
           >
             <form onSubmit={onSubmit} className="w-full space-y-4">
               <label className="block text-sm font-medium text-brown">
-                Nom
-                <input name="name" required autoComplete="name" className={field} placeholder="Votre nom" />
+                {ui.nameLabel}
+                <input name="name" required autoComplete="name" className={field} placeholder={ui.namePlaceholder} />
               </label>
               <label className="block text-sm font-medium text-brown">
-                E-mail
-                <input name="email" type="email" required autoComplete="email" inputMode="email" className={field} placeholder="vous@exemple.fr" />
+                {ui.emailLabel}
+                <input name="email" type="email" required autoComplete="email" inputMode="email" className={field} placeholder={ui.emailPlaceholder} />
               </label>
               <label className="block text-sm font-medium text-brown">
-                Message
-                <textarea name="message" required rows={4} className={`${field} resize-y`} placeholder="Votre message" />
+                {ui.messageLabel}
+                <textarea name="message" required rows={4} className={`${field} resize-y`} placeholder={ui.messagePlaceholder} />
               </label>
               <motion.button
                 type="submit"
@@ -72,10 +72,10 @@ export function Contact() {
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: 'spring', bounce: 0.2, visualDuration: 0.25 }}
               >
-                <Send className="size-4" aria-hidden="true" /> Envoyer
+                <Send className="size-4" aria-hidden="true" /> {ui.send}
               </motion.button>
               <p role="status" className="min-h-5 text-sm text-brown-muted">
-                {sent && 'Votre logiciel de messagerie va s’ouvrir avec le message prêt à envoyer.'}
+                {sent && ui.sent}
               </p>
             </form>
           </ContactCard>
@@ -93,7 +93,7 @@ export function Footer() {
           © {new Date().getFullYear()} {profile.firstName} {profile.lastName}
         </p>
         <a href="#accueil" className="inline-flex min-h-11 items-center hover:text-burgundy">
-          Retour en haut ↑
+          {ui.backToTop}
         </a>
       </div>
     </footer>

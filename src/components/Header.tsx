@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { nav, profile } from '../data'
+import { nav, profile, ui } from '../data'
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -28,7 +28,7 @@ export function Header() {
           {profile.firstName} <span className="text-burgundy">{profile.lastName}</span>
         </a>
 
-        <nav aria-label="Navigation principale" className="hidden md:block">
+        <nav aria-label={ui.mainNav} className="hidden md:block">
           <ul className="flex items-center gap-1">
             {nav.map((item) => (
               <li key={item.href}>
@@ -43,10 +43,19 @@ export function Header() {
           </ul>
         </nav>
 
+        <a
+          href={ui.langSwitch.href}
+          hrefLang={ui.lang === 'fr' ? 'en' : 'fr'}
+          aria-label={ui.langSwitch.aria}
+          className="ml-auto mr-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-3 text-sm font-semibold text-brown transition-colors duration-200 hover:border-burgundy hover:text-burgundy md:ml-2 md:mr-0 md:order-last"
+        >
+          {ui.langSwitch.label}
+        </a>
+
         <button
           type="button"
           className="-mr-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-brown md:hidden"
-          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-label={open ? ui.closeMenu : ui.openMenu}
           aria-expanded={open}
           aria-controls="menu-mobile"
           onClick={() => setOpen((v) => !v)}
@@ -66,7 +75,7 @@ export function Header() {
           <motion.nav
             id="menu-mobile"
             key="menu"
-            aria-label="Navigation mobile"
+            aria-label={ui.mobileNav}
             className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-cream px-5 pb-10 pt-6 md:hidden"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}

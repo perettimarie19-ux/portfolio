@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { ArrowDown, Download, Mail, MapPin } from 'lucide-react'
-import { profile } from '../data'
+import { profile, ui } from '../data'
 import { asset, Button, LinkedinIcon } from './ui'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -13,7 +13,7 @@ const rise = (delay: number) => ({
 export function Hero() {
   const socials = [
     { href: profile.socials.linkedin, label: 'LinkedIn', icon: <LinkedinIcon /> },
-    { href: `mailto:${profile.email}`, label: `Écrire à ${profile.email}`, icon: <Mail className="size-5" aria-hidden="true" /> },
+    { href: `mailto:${profile.email}`, label: `${ui.writeTo} ${profile.email}`, icon: <Mail className="size-5" aria-hidden="true" /> },
   ]
 
   return (
@@ -41,7 +41,7 @@ export function Hero() {
             {profile.photo ? (
               <img
                 src={asset(profile.photo)}
-                alt={`Portrait de ${profile.firstName} ${profile.lastName}`}
+                alt={`${ui.portraitOf} ${profile.firstName} ${profile.lastName}`}
                 width={128}
                 height={128}
                 className="size-full rounded-full object-cover"
@@ -68,11 +68,11 @@ export function Hero() {
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-burgundy/50 motion-reduce:animate-none" />
             <span className="relative inline-flex size-2 rounded-full bg-burgundy" />
           </span>
-          Disponibilité : {profile.availability}
+          {ui.availability}{ui.lang === 'fr' ? ' : ' : ': '}{profile.availability}
         </motion.p>
 
         <motion.h1 {...rise(0.3)} className="mb-5 text-[2.6rem] font-semibold text-brown sm:text-6xl md:text-7xl">
-          Bonjour, je suis <span className="italic text-burgundy">{profile.firstName}</span> {profile.lastName}.
+          {ui.hello} <span className="italic text-burgundy">{profile.firstName}</span> {profile.lastName}.
         </motion.h1>
 
         <motion.p {...rise(0.4)} className="mx-auto mb-3 max-w-3xl font-display text-xl text-brown-muted md:text-2xl">
@@ -87,14 +87,14 @@ export function Hero() {
 
         <motion.div {...rise(0.55)} className="mb-10 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
           <Button href="#contact">
-            <Mail className="size-4" aria-hidden="true" /> Me contacter
+            <Mail className="size-4" aria-hidden="true" /> {ui.contactMe}
           </Button>
           <Button href="#projets" variant="ghost">
-            Voir mes projets <ArrowDown className="size-4" aria-hidden="true" />
+            {ui.seeProjects} <ArrowDown className="size-4" aria-hidden="true" />
           </Button>
           {profile.cvUrl !== '#' && (
             <Button href={asset(profile.cvUrl)} variant="ghost" target="_blank" rel="noreferrer">
-              <Download className="size-4" aria-hidden="true" /> Mon CV
+              <Download className="size-4" aria-hidden="true" /> {ui.myCv}
             </Button>
           )}
         </motion.div>
@@ -104,7 +104,7 @@ export function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.65, duration: 0.6 }}
           className="flex justify-center gap-3"
-          aria-label="Réseaux"
+          aria-label={ui.socials}
         >
           {socials.map((s) => (
             <li key={s.label}>
@@ -125,7 +125,7 @@ export function Hero() {
 
       <motion.a
         href="#a-propos"
-        aria-label="Aller à la section À propos"
+        aria-label={ui.goToAbout}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: [0, 10, 0] }}
         transition={{

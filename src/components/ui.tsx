@@ -76,5 +76,5 @@ export function LinkedinIcon({ className = 'size-5' }: { className?: string }) {
 
 export function asset(path: string) {
   if (!path || path === '#' || /^(https?:|mailto:)/.test(path)) return path
-  return import.meta.env.BASE_URL + path.replace(/^\//, '')
+  return (import.meta.env.VITE_PUBLIC_BASE || import.meta.env.BASE_URL) + path.replace(/^\//, '')
 }
