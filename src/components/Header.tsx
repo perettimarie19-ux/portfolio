@@ -47,6 +47,13 @@ export function Header() {
           href={ui.langSwitch.href}
           hrefLang={ui.lang === 'fr' ? 'en' : 'fr'}
           aria-label={ui.langSwitch.aria}
+          onClick={() => {
+            try {
+              localStorage.setItem('lang', ui.lang === 'fr' ? 'en' : 'fr')
+            } catch {
+              // stockage indisponible : le lien fonctionne quand même
+            }
+          }}
           className="ml-auto mr-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-3 text-sm font-semibold text-brown transition-colors duration-200 hover:border-burgundy hover:text-burgundy md:ml-2 md:mr-0 md:order-last"
         >
           {ui.langSwitch.label}
