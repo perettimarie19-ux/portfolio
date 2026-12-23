@@ -87,6 +87,18 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    slug: 'bonjour-brissie',
+    slides: 0,
+    title: 'Bonjour Brissie: live blog & SEO case study',
+    context: 'Personal project · Live website · 2026',
+    description:
+      'A French recipe blog for Australian home cooks, built from scratch as a live digital marketing case study. Keyword strategy and topic clusters, on-page SEO and recipe structured data, GA4 event tracking, diet filters (vegan, gluten-free, dairy-free) and monthly “Behind the blog” reports with real numbers.',
+    role: 'Everything: strategy, content, design and launch',
+    tags: ['SEO', 'Content strategy', 'GA4 tracking', 'Web design', 'Copywriting'],
+    image: '/projets/bonjour-brissie.jpg',
+    link: 'https://perettimarie19-ux.github.io/bonjour-brissie/',
+  },
+  {
     slug: 'alchimiste',
     slides: 68,
     title: 'L’Alchimiste',

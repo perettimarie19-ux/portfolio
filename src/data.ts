@@ -118,6 +118,18 @@ export type Project = {
 //   link        : un lien vers le projet (vidéo YouTube, site…) ou '#' s’il n’y en a pas
 export const projects: Project[] = [
   {
+    slug: 'bonjour-brissie',
+    slides: 0,
+    title: 'Bonjour Brissie : blog en ligne et étude de cas SEO',
+    context: 'Projet personnel · Site en ligne · 2026',
+    description:
+      'Un blog de recettes françaises pour les Australiens, créé de A à Z comme étude de cas marketing en conditions réelles. Stratégie de mots-clés et clusters de contenu, SEO on-page et données structurées des recettes, suivi d’événements GA4, filtres par régime (vegan, sans gluten, sans lactose) et bilans mensuels « Behind the blog » avec les vrais chiffres.',
+    role: 'Tout : stratégie, contenus, design et mise en ligne',
+    tags: ['SEO', 'Stratégie de contenu', 'Suivi GA4', 'Web design', 'Rédaction'],
+    image: '/projets/bonjour-brissie.jpg',
+    link: 'https://perettimarie19-ux.github.io/bonjour-brissie/',
+  },
+  {
     slug: 'alchimiste',
     slides: 68,
     title: 'L’Alchimiste',
